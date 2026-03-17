@@ -1,5 +1,5 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { Home } from './pages/Home'
+import Home from './pages/Home'
 import Movie from './pages/Movie'
 import MovieDetail from './pages/MovieDetail'
 import SeatLayout from './pages/seatLayout'
