@@ -10,15 +10,15 @@ const Home = () => {
       <div className="hero">
         <div className="overlay"></div>
         <div className="hero-content">
-          <span className="badge">Now Showing</span>
+          <img className="hero-logo" src="../assets/marvelLogo.svg" alt="MARVEL STUDIOS" />
           <h1 className="hero-title">Guardians of The Galaxy</h1>
           <div className="metadata">
-            <span className="release-year">2014</span>
-            <span className="duration">2h 15m</span>
-            <span className="tag">Action | Adventure | Sci-Fi | Comedy</span>
+            <span className="tag">Action | Adventure | Sci-Fi</span>
+            <span className="release-year">2018</span>
+            <span className="duration">2h 8m</span>
           </div>
           <p className="description">
-            A group of intergalactic criminals must pull together to stop a fanatical warrior with plans to purge the universe...
+            In a post-apocalyptic world where cities ride on wheels and consume each other to survive, two people meet in London and try to stop a conspiracy.
           </p>
           <button className="watch-now">Watch Now</button>
         </div>
