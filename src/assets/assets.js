@@ -14,6 +14,7 @@ export const assets = {
     profile
 }
 
+
 export const dummyTrailers = [
     {
         image: "https://img.youtube.com/vi/WpW36ldAqnM/maxresdefault.jpg",
@@ -55,6 +56,7 @@ const dummyCastsData = [
 
 export const dummyShowsData = [
     {
+
         "_id": "324544",
         "id": 324544,
         "title": "In the Lost Lands",
@@ -73,8 +75,11 @@ export const dummyShowsData = [
         "vote_average": 6.4,
         "vote_count": 15000,
         "runtime": 102,
+        
     },
-    {
+
+    {   
+
         "_id": "1232546",
         "id": 1232546,
         "title": "Until Dawn",
@@ -92,8 +97,10 @@ export const dummyShowsData = [
         "vote_average": 6.405,
         "vote_count": 18000,
         "runtime": 103,
+
     },
     {
+
         "_id": "552524",
         "id": 552524,
         "title": "Lilo & Stitch",
@@ -112,6 +119,7 @@ export const dummyShowsData = [
         "vote_average": 7.117,
         "vote_count": 27500,
         "runtime": 108,
+
     },
     {
         "_id": "668489",
@@ -133,7 +141,8 @@ export const dummyShowsData = [
         "vote_count": 35960,
         "runtime": 107,
     },
-    {
+    {   
+
         "_id": "950387",
         "id": 950387,
         "title": "A Minecraft Movie",
@@ -153,8 +162,10 @@ export const dummyShowsData = [
         "vote_average": 6.516,
         "vote_count": 15225,
         "runtime": 101,
+
     },
     {
+
         "_id": "575265",
         "id": 575265,
         "title": "Mission: Impossible - The Final Reckoning",
@@ -173,8 +184,10 @@ export const dummyShowsData = [
         "vote_average": 7.042,
         "vote_count": 19885,
         "runtime": 170,
+
     },
-    {
+    {  
+
         "_id": "986056",
         "id": 986056,
         "title": "Thunderbolts*",
@@ -193,20 +206,24 @@ export const dummyShowsData = [
         "vote_average": 7.443,
         "vote_count": 23569,
         "runtime": 127,
+
     }
 ]
 
 export const dummyDateTimeData = {
+
     "2025-07-24": [
         { "time": "2025-07-24T01:00:00.000Z", "showId": "68395b407f6329be2bb45bd1" },
         { "time": "2025-07-24T03:00:00.000Z", "showId": "68395b407f6329be2bb45bd2" },
         { "time": "2025-07-24T05:00:00.000Z", "showId": "68395b407f6329be2bb45bd3" }
     ],
+
     "2025-07-25": [
         { "time": "2025-07-25T01:00:00.000Z", "showId": "68395b407f6329be2bb45bd4" },
         { "time": "2025-07-25T03:00:00.000Z", "showId": "68395b407f6329be2bb45bd5" },
         { "time": "2025-07-25T05:00:00.000Z", "showId": "68395b407f6329be2bb45bd6" }
     ],
+    
     "2025-07-26": [
         { "time": "2025-07-26T01:00:00.000Z", "showId": "68395b407f6329be2bb45bd7" },
         { "time": "2025-07-26T03:00:00.000Z", "showId": "68395b407f6329be2bb45bd8" },
@@ -217,6 +234,7 @@ export const dummyDateTimeData = {
         { "time": "2025-07-27T03:00:00.000Z", "showId": "68395b407f6329be2bb45bdb" },
         { "time": "2025-07-27T05:00:00.000Z", "showId": "68395b407f6329be2bb45bdc" }
     ]
+
 }
 
 export const dummyDashboardData = {
