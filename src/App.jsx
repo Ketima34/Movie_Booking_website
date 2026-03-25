@@ -23,6 +23,7 @@ export const App = () => {
       <Route path='/movie/:id/date' element = { <SeatLayout/> }/>
       <Route path='/my-booking' element = { <MyBooking/> }/>
       <Route path='/favorite' element = { <Favorite/> }/>
+      <Route path="/theaters" element={<SeatLayout />} />
     </Routes>
     {!isAdmin && <Footer/>}
     </>
