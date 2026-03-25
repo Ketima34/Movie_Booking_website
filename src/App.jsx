@@ -8,6 +8,8 @@ import Favorite from './pages/Favorite'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import {  Toaster } from 'react-hot-toast'
+import Login from './components/Log/Login'
+import SignUp from './components/Log/SignUp'
 
 export const App = () => {
 
@@ -23,8 +25,11 @@ export const App = () => {
       <Route path='/movie/:id/date' element = { <SeatLayout/> }/>
       <Route path='/my-booking' element = { <MyBooking/> }/>
       <Route path='/favorite' element = { <Favorite/> }/>
+      <Route path='/login' element = { <Login/> }/>
+      <Route path='/signup' element = { <SignUp/> }/>
     </Routes>
-    {!isAdmin && <Footer/>}
+
+    {!isAdmin  && <Footer/>}
     </>
   )
 }
