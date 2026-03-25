@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import MovieCard from '../components/MovieCard'
 import { dummyShowsData } from "../assets/assets";
-import {  useLocation } from 'react-router-dom'
+import {  useLocation ,Link } from 'react-router-dom'
 
 const Movie = () => {
   const isInMoovie = useLocation().pathname.startsWith('/movie')
@@ -16,7 +16,9 @@ const Movie = () => {
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-5 ">
         {dummyShowsData.map(movie => (
+          <Link to={`/movie/${movie.id}`} key= {movie.id} >
           <MovieCard key={movie.id} Movie={movie} />
+          </Link>
         ))}
       </div>
     </div>

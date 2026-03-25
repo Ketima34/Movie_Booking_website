@@ -8,11 +8,12 @@ const MovieTime =(a) => {
   return `${hours}h ${mins}m`
 }
 const MovieCard = ({ Movie }) => {
+
+ 
   return (
 
     <div className="bg-[#2a2a2a] rounded-xl overflow-hidden flex flex-col ">
       
-        <Link to="/movie/detail">
       {/* Poster Image */}
       <div className="w-full aspect-[4/3] overflow-hidden p-2 ">
         <img
@@ -21,10 +22,7 @@ const MovieCard = ({ Movie }) => {
           className="w-full h-full object-cove rounded-2xl  "
         />
       </div>
-      </Link>
-       <Routes>
-        <Route path="/movie/detail" element={<MovieDetail Moviedetail={Movie}  />} />
-      </Routes>
+    
       {/* Card Body */}
       <div className="p-4 flex flex-col gap-3 flex-1">
         {/* Title */}
