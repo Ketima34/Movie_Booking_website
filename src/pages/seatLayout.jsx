@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { Clock } from "lucide-react";
+import { useNavigate, useParams } from "react-router-dom";
+import { dummyShowsData } from "../assets/assets";
 
-const SeatLayout = () => {
+const SeatLayout = ({ onCheckout }) => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  // Find movie by ID (handling both number and string types)
+  const currentMovie = dummyShowsData.find((movie) => movie.id.toString() === id || movie._id === id);
+
   // --- Basic State ---
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [selectedTime, setSelectedTime] = useState("06:30");
@@ -10,7 +18,15 @@ const SeatLayout = () => {
   const rows = ["A", "B", "C", "D", "E", "F", "G"];
   const TICKET_PRICE = 15;
 
-  // Simple toggle function
+  // Error handling if movie is not found
+  if (!currentMovie) {
+    return (
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <p className="text-xl opacity-50">Movie selection not found...</p>
+      </div>
+    );
+  }
+
   const handleSeatClick = (seatId) => {
     if (selectedSeats.includes(seatId)) {
       setSelectedSeats(selectedSeats.filter((id) => id !== seatId));
@@ -20,14 +36,39 @@ const SeatLayout = () => {
   };
 
   const handleCheckout = () => {
-    if (selectedSeats.length > 0) {
-      alert(`Proceeding to pay $${selectedSeats.length * TICKET_PRICE} for seats: ${selectedSeats.join(", ")}`);
+    if (selectedSeats.length > 0 && currentMovie) {
+
+      const bookingData = {
+        id: Date.now(), // Unique ID for the list key
+        movieTitle: currentMovie.title,
+        duration: `${currentMovie.runtime} minutes`,
+        // For now, this is static, but it will be saved per booking
+        date: "13th May 2026",
+        time: selectedTime,
+        price: selectedSeats.length * TICKET_PRICE,
+        totalTickets: selectedSeats.length,
+        seats: selectedSeats,
+        image: currentMovie.poster_path
+      };
+
+      // Send data to App.jsx state
+      onCheckout(bookingData);
+
+      // Redirect to the list
+      navigate('/my-booking');
     }
   };
 
   return (
     <main className="min-h-screen bg-black text-white font-sans pt-32 pb-20 flex flex-col items-center">
-      <h2 className="text-2xl font-semibold mb-16 items-center justify-center">Select Your Seat</h2>
+      {/* Dynamic Header */}
+      <div className="text-center mb-16">
+        <h2 className="text-2xl font-semibold mb-2">Select Your Seat</h2>
+        <p className="text-[#FF2D55] font-bold tracking-widest uppercase text-sm">
+          {currentMovie.title}
+        </p>
+      </div>
+
       <div className="flex flex-col lg:flex-row gap-20 items-start justify-center w-full max-w-6xl px-10">
 
         {/* Sidebar: Available Timings */}
@@ -55,15 +96,10 @@ const SeatLayout = () => {
 
           {/* Curved Screen Line */}
           <div className="relative w-[600px] mb-20 flex flex-col items-center group">
-            {/* The Glow Effect */}
             <div className="absolute top-0 w-full h-[40px] bg-gradient-to-b from-white/20 to-transparent blur-xl rounded-[50%] -z-10"></div>
-
-            {/* The Curved Line (The Screen) */}
             <div
               className="w-full h-[4px] bg-white rounded-[50%] shadow-[0_4px_20px_rgba(255,255,255,0.8)]"
-              style={{
-                clipPath: "ellipse(50% 100% at 50% 0%)"
-              }}
+              style={{ clipPath: "ellipse(50% 100% at 50% 0%)" }}
             ></div>
             <span className="text-[10px] tracking-[0.8em] opacity-60 mt-8 uppercase font-black text-white">Screen Size</span>
           </div>
@@ -71,14 +107,12 @@ const SeatLayout = () => {
           <div className="flex flex-col gap-3 w-full">
             {rows.map((row) => (
               <React.Fragment key={row}>
-                {/* Add the horizontal walkway gap between D and E */}
                 {row === "E" && <div className="h-10" />}
 
-                {/* row container - justify-center makes A and B center-aligned */}
                 <div className="flex items-center justify-center gap-4">
                   <span className="text-[10px] opacity-100 w-4 font-bold">{row}</span>
 
-                  {/* Left Block (Seats 1-9) */}
+                  {/* Left Block */}
                   <div className="flex gap-2">
                     {[...Array(9)].map((_, i) => {
                       const seatId = `${row}${i + 1}`;
@@ -96,11 +130,10 @@ const SeatLayout = () => {
                     })}
                   </div>
 
-                  {/* The vertical aisle only for rows C and below */}
+                  {/* Aisle and Right Block */}
                   {["C", "D", "E", "F", "G"].includes(row) && (
                     <>
                       <div className="w-12" />
-                      {/* Right Block (Seats 10-18) */}
                       <div className="flex gap-2">
                         {[...Array(9)].map((_, i) => {
                           const seatId = `${row}${i + 10}`;
@@ -121,10 +154,9 @@ const SeatLayout = () => {
                   )}
                 </div>
 
-                {/* Row Numbers - also Centered */}
+                {/* Numbers */}
                 {(row === "B" || row === "G") && (
                   <div className="flex justify-center mb-1">
-                    {/* Placeholder to match the row letter width + gap */}
                     <div className="w-8" />
                     <div className="flex gap-2">
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (

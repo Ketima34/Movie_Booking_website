@@ -28,8 +28,9 @@ const Navbar = () => {
         />
 
         <Link to='/' onClick={() => setIsMenuOpen(false)}>Home</Link>
-        <Link to='/movies' onClick={() => setIsMenuOpen(false)}>Movies</Link>
+        <Link to='/movie' onClick={() => setIsMenuOpen(false)}>Movies</Link>
         <Link to='/theaters' onClick={() => setIsMenuOpen(false)}>Theaters</Link>
+        <Link to='/my-booking' onClick={() => setIsMenuOpen(false)}>My Booking</Link>
         <Link to='/' onClick={() => setIsMenuOpen(false)}>Releases</Link>
         <Link to='/favorite' onClick={() => setIsMenuOpen(false)}>Favorites</Link>
       </div>
