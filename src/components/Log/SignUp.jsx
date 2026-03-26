@@ -3,7 +3,7 @@ import React from 'react'
 const SignUp = () => {
   return (
     <div className='h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black'>
-      <div className='w-full max-w-md p-8 rounded-2xl backdrop-blur-lg bg-white/10 border border-white/20 shadow-2xl shadow-rose-400/50 transition'>
+      <div className='w-full max-w-md p-8 rounded-2xl backdrop-blur-lg bg-white/10 border border-white/20 shadow-2xl shadow-rose-400/40 transition'>
         <h2 className='text-3xl font-bold mb-6 text-center text-white'>
           Welcome To QuickShow
         </h2>

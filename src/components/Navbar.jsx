@@ -1,10 +1,19 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'  
 import { assets } from '../assets/assets'
 import { Menu as MenuIcon, Search as SearchIcon, X as XIcon } from 'lucide-react'
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
+  // Get current path
+  const location = useLocation();
+
+  // Function for active style
+  const getLinkClass = (path) =>
+    `px-5 py-2 rounded-full transition ${
+      location.pathname === path
+        ? "bg-red-600/20 text-white": "text-white px-4 py-1 rounded-full hover:bg-white/10 transition"
+    }`
 
   return (
     <div className='fixed top-0 left-0 z-50 w-full flex items-center justify-between px-6 md:px-16 lg:px-36 py-5'>
@@ -29,11 +38,12 @@ const Navbar = () => {
           className='md:hidden absolute top-5 right-5 w-6 h-6 cursor-pointer'
         />
 
-        <Link to='/' onClick={() => setIsMenuOpen(false)} className="text-white px-4 py-1 rounded-full hover:bg-gray-500 transition">Home</Link>
-        <Link to='/movies' onClick={() => setIsMenuOpen(false)} className="text-white px-4 py-1 rounded-full hover:bg-gray-500 transition">Movies</Link>
-        <Link to='/theaters' onClick={() => setIsMenuOpen(false)} className="text-white px-4 py-1 rounded-full hover:bg-gray-500 transition">Theaters</Link>
-        <Link to='/releases' onClick={() => setIsMenuOpen(false)} className="text-white px-4 py-1 rounded-full hover:bg-gray-500 transition">Releases</Link>
-        <Link to='/favorite' onClick={() => setIsMenuOpen(false)} className="text-white px-4 py-1 rounded-full hover:bg-gray-500 transition">Favorites</Link>
+        <Link to='/' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/')}>Home</Link>
+        <Link to='/movies' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/movies')}>Movies</Link>
+        <Link to='/theaters' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/theaters')}>Theaters</Link>
+        <Link to='/releases' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/releases')}>Releases</Link>
+        <Link to='/favorite' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/favorite')}>Favorites</Link>
+        <Link to='/my-booking' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/my-booking')}>MyBooking</Link>
       </div>
 
       {/* RIGHT SIDE */}
