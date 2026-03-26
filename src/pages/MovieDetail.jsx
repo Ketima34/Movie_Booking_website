@@ -1,12 +1,15 @@
-import React, { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import React, { useState  } from 'react'
+import { useParams ,Link } from 'react-router-dom'
 import { dummyShowsData } from "../assets/assets";
 import { Heart } from 'lucide-react';
-const MovieDetail = () => {
+
+
+const MovieDetail = ({handldeFavorite, fav}) => {
+  
   const [ isFavorite , SetIsFavorite] = useState(false);
   const { id } = useParams();
   const movie = dummyShowsData.find(m => m.id == id);
-
+  
   if (!movie) return <p className="text-white p-8">Movie not found</p>;
 
   const language = movie.original_language || "ENGLISH";
@@ -17,7 +20,6 @@ const MovieDetail = () => {
   const genres = movie.genres?.map(g => g.name).join(" | ") || "Action | Adventure";
   const releaseDate = movie.release_date
   
-
 
   return (
     <div className="min-h-screen bg-[#0d0d0d] text-white font-sans mt-7">
@@ -83,8 +85,9 @@ const MovieDetail = () => {
             <button className="px-7 py-3 rounded-xl bg-[#e8375a] text-sm font-bold hover:bg-[#cf2e4e] transition-colors cursor-pointer">
               Buy Tickets
             </button>
-            <button onClick={()=>isFavorite(true)}>
-                {isFavorite ? < Heart color="#f00000"/> : <Heart/>} 
+          
+            <button onClick={()=>{SetIsFavorite(!isFavorite) , handldeFavorite(movie)} }>
+                {isFavorite  ? < Heart color="#f00000"/> : <Heart/>} 
             </button>
           
 
