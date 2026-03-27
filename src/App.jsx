@@ -12,10 +12,19 @@ import { useEffect, useState } from 'react'
 
 
 export const App = () => {
-    var storedNames = JSON.parse(localStorage.getItem("favorite"));
-  const [favorite , setFavorite] = useState(storedNames ? storedNames: [])
+  let storedNames = [];
+  try {
+    const rawValue = localStorage.getItem("favorite");
+    storedNames = rawValue ? JSON.parse(rawValue) : [];
+    if (!Array.isArray(storedNames)) storedNames = [];
+  } catch (error) {
+    console.warn("Invalid favorite data in localStorage; reset to []", error);
+    storedNames = [];
+  }
 
-  function handldeFavorite (movieCard){
+  const [favorite, setFavorite] = useState(storedNames);
+
+  function handldeFavorite(movieCard) {
       //  setFavorite(movieCard)
       setFavorite([...favorite,movieCard])   
      }
@@ -39,7 +48,7 @@ export const App = () => {
       <Route path='/movie/:id' element = { <MovieDetail handldeFavorite={handldeFavorite} /> }/>
       <Route path='/movie/:id/date' element = { <SeatLayout/> }/>
       <Route path='/my-booking' element = { <MyBooking/> }/>
-      <Route path='/favorite' element = { <Favorite /> }/>
+      <Route path='/favorite' element = { <Favorite favoriteMovie ={favorite}/> }/>
     </Routes>
     {!isAdmin && <Footer/>}
     </>
