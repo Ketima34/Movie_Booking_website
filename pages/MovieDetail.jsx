@@ -1,16 +1,19 @@
 import React, { useState } from 'react'
 import { useParams, useNavigate,Link } from 'react-router-dom'
-import { dummyShowsData, dummyDateTimeData } from "../assets/assets";
+import { dummyShowsData, dummyDateTimeData ,dummyTrailers} from "../assets/assets";
 import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import MovieCard from '../components/MovieCard';
+import ReactPlayer from 'react-player';
 const MovieDetail = ({ handldeFavorite }) => {
 
   const [isFavorite, SetIsFavorite] = useState(false);
   const { id } = useParams();
   const navigate = useNavigate();
   const movie = dummyShowsData.find(m => m.id == id);
-
+  const trailers = dummyTrailers.filter(t => t.movieId == id);
   // --- Date & Time State ---
+  
+  const [selectedTrailer, setSelectedTrailer] = useState(trailers[0]);
   const availableDates = Object.keys(dummyDateTimeData); // e.g. ["2025-07-24", ...]
   const [selectedDateKey, setSelectedDateKey] = useState(availableDates[0] || null);
   const [weekOffset, setWeekOffset] = useState(0);
@@ -18,6 +21,16 @@ const MovieDetail = ({ handldeFavorite }) => {
     dummyDateTimeData[availableDates[0]]?.[0]?.showId || null
   );
 
+  function handleTrailerClick(trailer) {
+    // For simplicity, we'll just alert the trailer URL.
+    // In a real app, you'd probably want to open a modal and play the video.
+    <ReactPlayer  url={trailer.videoUrl}
+  controls
+  width="100%"
+  height="100%"/>
+
+  
+  }
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   // Paginate: show 6 dates at a time
@@ -107,7 +120,7 @@ const MovieDetail = ({ handldeFavorite }) => {
           <div className="flex items-center gap-3">
 
             {/* Watch Trailer */}
-            <button className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1e1e1e] border border-[#333] text-sm font-semibold hover:bg-[#2a2a2a] transition-colors cursor-pointer">
+            <button onClick={()=> handleTrailerClick(trailers)} className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1e1e1e] border border-[#333] text-sm font-semibold hover:bg-[#2a2a2a] transition-colors cursor-pointer">
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
@@ -116,9 +129,12 @@ const MovieDetail = ({ handldeFavorite }) => {
             </button>
 
             {/* Buy Tickets */}
-            <button className="px-7 py-3 rounded-xl bg-[#e8375a] text-sm font-bold hover:bg-[#cf2e4e] transition-colors cursor-pointer">
+            <Link to={`/movie/${id}/date`}>
+             <button className="px-7 py-3 rounded-xl bg-[#e8375a] text-sm font-bold hover:bg-[#cf2e4e] transition-colors cursor-pointer">
               Buy Tickets
             </button>
+            </Link>
+           
 
             <button onClick={() => { SetIsFavorite(!isFavorite); handldeFavorite(movie); }}>
               {isFavorite ? <Heart color="#f00000" /> : <Heart />}
@@ -164,7 +180,7 @@ const MovieDetail = ({ handldeFavorite }) => {
                       return (
                         <button
                           key={dateKey}
-                          onClick={() => handleDateSelect(dateKey)}
+                          onClick={() => handleDateSelect(setSelectedTrailer())}
                           className={`flex flex-col items-center justify-center w-14 h-16 rounded-xl text-xs font-semibold transition-all cursor-pointer
                             ${isSelected
                               ? "bg-[#e8375a] text-white shadow-[0_4px_20px_rgba(232,55,90,0.4)]"
