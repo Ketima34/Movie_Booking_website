@@ -62,7 +62,7 @@ const Footer = () => {
       {/* COPYRIGHT */}
       <p className="pt-4 text-center text-sm pb-5">
         Display {new Date().getFullYear()} ©{" "}
-        <a href="">QuickShow</a>. All Rights Reserved.
+        <a href="/">QuickShow</a>. All Rights Reserved.
       </p>
 
     </footer>

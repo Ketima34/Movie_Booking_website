@@ -1,14 +1,22 @@
-import React ,{useState}from 'react'
+import React from 'react'
 import { Link, useLocation } from 'react-router-dom'  
 import { assets } from '../assets/assets'
 import { Menu as MenuIcon, Search as SearchIcon, X as XIcon } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import UserProfile from './UserProfile'
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
   // Get current path
-  
-const [isLoggedIn, setIsLoggedIn] = React.useState(false)
+  const location = useLocation();
+  const { user } = useAuth()
 
+  // Function for active style
+  const getLinkClass = (path) =>
+    `px-5 py-2 rounded-full transition ${
+      location.pathname === path
+        ? "bg-red-600/20 text-white": "text-white px-4 py-1 rounded-full hover:bg-white/10 transition"
+    }`
 
   return (
     <div className='fixed top-0 left-0 z-50 w-full flex items-center justify-between px-6 md:px-16 lg:px-36 py-5'>
@@ -33,20 +41,26 @@ const [isLoggedIn, setIsLoggedIn] = React.useState(false)
           className='md:hidden absolute top-5 right-5 w-6 h-6 cursor-pointer'
         />
 
-      
-        <Link to='/' onClick={() => setIsMenuOpen(false)}>Home</Link>
-        <Link to='/movie' onClick={() => setIsMenuOpen(false)}>Movies</Link>
-        <Link to='/favorite' onClick={() => setIsMenuOpen(false)}>Favorites</Link>
-<Link to='/my-booking' onClick={() => setIsMenuOpen(false)}>My Booking</Link>      </div>
+        <Link to='/' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/')}>Home</Link>
+        <Link to='/movie' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/movie')}>Movies</Link>
+        <Link to='/favorite' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/favorite')}>Favorites</Link>
+        <Link to='/my-booking' onClick={() => setIsMenuOpen(false)} className={getLinkClass('/my-booking')}>My Bookings</Link>
+      </div>
 
       {/* RIGHT SIDE */}
       <div className='flex items-center gap-8'>
+        <SearchIcon className='max-md:hidden w-6 h-6 cursor-pointer' />
         
-        <Link to='./login'>
-          <button onClick={()=> setIsLoggedIn(true)} className={isLoggedIn ? 'hidden' : 'bg-red-500 hover:bg-red-500 transition-all duration-300 rounded-full font-semibold text-white px-4 py-2 shadow-lg hover:shadow-red-500/50'}>
-            Login
-          </button>
-        </Link>
+        {/* Show user profile if logged in */}
+        {user ? (
+          <UserProfile />
+        ) : (
+          <Link to='./login'>
+            <button className='px-8 py-2 bg-red-500 hover:bg-red-600 transition rounded-full font-medium cursor-pointer text-white'>
+              Login
+            </button>
+          </Link>
+        )}
       </div>
 
       {/* MENU ICON */}
