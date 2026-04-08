@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const SignUp = () => {
   return (
@@ -34,14 +35,16 @@ const SignUp = () => {
                 placeholder='Confirm your password'
             />
           </div>
-
+        <Link to='/'> 
+        
+     
           <button
             type='submit'
             className='w-full py-2 bg-red-500 hover:bg-red-500 transition-all duration-300 rounded-full font-semibold text-white shadow-lg hover:shadow-red-500/50'
           >
-            Login
+           Sign Up
           </button>
-
+   </Link>
           <p className='text-center text-sm text-gray-300'>
             Already have an account?{' '}
             <a href='/login' className='text-red-400 hover:underline font-medium'>

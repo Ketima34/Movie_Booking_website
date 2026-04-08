@@ -1,5 +1,5 @@
 import React from 'react'
-
+import { Link } from 'react-router-dom'
 const Login = () => {
   return (
     <div className='h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-black'>
@@ -25,17 +25,19 @@ const Login = () => {
               placeholder='Enter your password'
             />
           </div>
-
+           <Link to='/'>
           <button
             type='submit'
+        
             className='w-full py-2 bg-red-500 hover:bg-red-500 transition-all duration-300 rounded-full font-semibold text-white shadow-lg hover:shadow-rose-500/50'
-          >
+          >    
+      
             Login
           </button>
-
+           </Link>    
           <p className='text-center text-sm text-gray-300'>
             Don’t have an account?{' '}
-            <a href='/signup' className='text-red-400 hover:underline font-medium'>
+            <a href='./signup' className='text-red-400 hover:underline font-medium'>
               Sign Up
             </a>
           </p>
