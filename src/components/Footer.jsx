@@ -1,4 +1,5 @@
 import React from 'react'
+import { assets } from '../assets/assets'
 
 const Footer = () => {
   return (
@@ -9,13 +10,15 @@ const Footer = () => {
         {/* LEFT */}
         <div className="md:max-w-96">
           <img
+            src={assets.logo}
             alt="logo"
             className="h-11"
-            src="https://raw.githubusercontent.com/prebuiltui/prebuiltui/main/assets/dummyLogo/prebuiltuiLogoSquareShape.svg"
           />
 
           <p className="mt-6 text-sm">
-            Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.
+            QuickShow is a leading online platform that connects customers with local service providers. 
+            We offer a wide range of services, including home cleaning, plumbing, electrical work, and more. 
+            Our mission is to make it easy for customers to find and book reliable service providers in their area.
           </p>
 
           <div className="flex items-center gap-2 mt-4">
@@ -46,7 +49,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h2 className="font-semibold mb-5">Get in touch</h2>
+            <h2 className="font-semibold mb-5">Contact Problem</h2>
             <div className="text-sm space-y-2">
               <p>+855 012 345 678</p>
               <p>Namkea@gmail.com</p>
@@ -58,8 +61,8 @@ const Footer = () => {
 
       {/* COPYRIGHT */}
       <p className="pt-4 text-center text-sm pb-5">
-        Copyright {new Date().getFullYear()} ©{" "}
-        <a href="https://prebuiltui.com">PrebuiltUI</a>. All Rights Reserved.
+        Display {new Date().getFullYear()} ©{" "}
+        <a href="">QuickShow</a>. All Rights Reserved.
       </p>
 
     </footer>
