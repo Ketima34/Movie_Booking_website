@@ -12,14 +12,14 @@ const MovieCard = ({ Movie }) => {
  
   return (
 
-    <div className="bg-[#2a2a2a] rounded-xl overflow-hidden flex flex-col ">
+    <div className="bg-[#2a2a2a] rounded-xl overflow-hidden flex flex-col w-full max-w-55 min-w-45 h-85 mx-auto">
       
       {/* Poster Image */}
-      <div className="w-full aspect-[4/3] overflow-hidden p-2 ">
+      <div className="w-full aspect-4/3 overflow-hidden p-2 flex items-center justify-center">
         <img
           src={Movie.poster_path}
           alt={Movie.title}
-          className="w-full h-full object-cove rounded-2xl  "
+          className="w-full h-full object-cover rounded-2xl"
         />
       </div>
     

@@ -5,7 +5,7 @@ import MovieCard from '../components/MovieCard'
 const Favorite = ({ favoriteMovie = [] }) => {
   if (!Array.isArray(favoriteMovie) || favoriteMovie.length === 0) {
     return (
-      <div className="text-white p-6">
+      <div className="text-white p-6 justify-center items-center flex flex-col gap-3 mt-20">
         <p className="text-xl">No favorite movies yet.</p>
         <p className="text-sm text-gray-300">Add movies to favorites, or check your movie list.</p>
       </div>

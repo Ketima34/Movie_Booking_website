@@ -3,7 +3,8 @@ import { useParams, useNavigate,Link } from 'react-router-dom'
 import { dummyShowsData, dummyDateTimeData } from "../assets/assets";
 import { Heart, ChevronLeft, ChevronRight } from 'lucide-react';
 import MovieCard from '../components/MovieCard';
-const MovieDetail = ({ handldeFavorite }) => {
+
+const MovieDetail = ({ handleFavorite }) => {
 
   const [isFavorite, SetIsFavorite] = useState(false);
   const { id } = useParams();
@@ -120,7 +121,7 @@ const MovieDetail = ({ handldeFavorite }) => {
               Buy Tickets
             </button>
 
-            <button onClick={() => { SetIsFavorite(!isFavorite); handldeFavorite(movie); }}>
+            <button onClick={() => { SetIsFavorite(!isFavorite); handleFavorite(movie); }}>
               {isFavorite ? <Heart color="#f00000" /> : <Heart />}
             </button>
 
@@ -212,11 +213,10 @@ const MovieDetail = ({ handldeFavorite }) => {
        
        </div>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-5 ">
-         {dummyShowsData.map(movie => (
-          
-          <Link to={`/movie/${movie.id}`} key= {movie.id} >
-          <MovieCard key={movie.id} Movie={movie} />
-          </Link>
+         {dummyShowsData.map(item => (
+            <Link to={`/movie/${item.id}`} key={item.id}>
+              <MovieCard Movie={item} />
+            </Link>
         ))}
       </div>
     </div>

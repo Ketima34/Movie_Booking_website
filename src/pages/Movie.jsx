@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import MovieCard from '../components/MovieCard'
 import { dummyShowsData } from "../assets/assets";
 import {  useLocation ,Link } from 'react-router-dom'
@@ -14,7 +14,7 @@ const Movie = () => {
         </button>}
         
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-5 ">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-5 justify-center">
         {dummyShowsData.map(movie => (
           <Link to={`/movie/${movie.id}`} key= {movie.id} >
           <MovieCard key={movie.id} Movie={movie} />
